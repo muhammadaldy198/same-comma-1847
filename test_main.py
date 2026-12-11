@@ -40,6 +40,12 @@ def verify_two_drafts() -> None:
     assert "sorry" in shipped
     assert "both drafts" in shipped
     assert "funeral home's jingle" in shipped
+    # The laugh and the apology need the same filing cabinet:
+    # neither draft belongs to the speaker alone once both
+    # rest under the other person's name in the archive.
+    assert shipped.count("drafts") == 1
+    assert "already filed" in shipped
+    assert "then typed sorry anyway" in shipped
 
 
 def verify_load_bearing_pivot() -> None:
