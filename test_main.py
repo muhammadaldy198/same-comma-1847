@@ -43,12 +43,13 @@ def verify_two_drafts() -> None:
 
 
 def verify_load_bearing_pivot() -> None:
-    neutral = shipped.replace("name", "today")
+    neutral = shipped.replace("filed under your name", "filed under today")
     assert neutral != shipped
-    assert shipped.endswith("your name.")
-    assert "under your today" not in shipped
+    assert shipped.endswith("filed under your name.")
+    assert "under today" not in shipped
     downgrade = shipped.replace("both drafts are already filed", "I kept one draft")
     assert downgrade != shipped
+    assert shipped.rsplit(" ", 1)[-1] == "name."
 
 
 def verify_no_old_wave_words() -> None:
